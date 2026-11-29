@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All-India School Directory & UDISE+ Code Verification Portal</title>
-  <meta name="description" content="Official open-access directory and guide for Indian school education. Cross-reference 11-digit UDISE+ codes, infrastructure benchmarks, state board and CBSE accreditations across India.">
+  <title>SchoolsPedia — Find Any School in India | 16.5L+ UDISE+ Code Directory</title>
+  <meta name="description" content="Search 16.5 Lakh+ Indian schools by name, 11-digit UDISE code, village, block or district. Official UDISE+ govt & private school directory and accreditation guide across 36 states.">
   <link rel="canonical" href="https://shanaschools-star.github.io/schoolspedia-directory/" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="All-India School Directory & UDISE+ Code Verification Portal" />
-  <meta property="og:description" content="Search and verify over 1.4 million schools across India with permanent 11-digit UDISE+ codes, facilities, and regional educational board profiles." />
+  <meta property="og:title" content="SchoolsPedia — Find Any School in India | 16.5L+ UDISE+ Directory" />
+  <meta property="og:description" content="Search and verify over 16.5 Lakh recognized schools across India with permanent 11-digit UDISE+ codes, infrastructure benchmarks, and admission guides." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shanaschools-star.github.io/schoolspedia-directory/" />
+  <meta property="og:image" content="hero-school-students.jpg" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -100,7 +101,7 @@
           {
             "@type": "EducationalOrganization",
             "position": 10,
-            "name": "Bijadihi NPS",
+            "name": "Bijadihi New Primary School",
             "identifier": "21030507603",
             "url": "https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama/bijadihi-nps-21030507603"
           },
@@ -176,238 +177,395 @@
 
   <style>
     :root {
-      --primary: #0f172a;
-      --secondary: #1d4ed8;
-      --accent: #059669;
-      --navy: #1e3a8a;
+      --primary-navy: #0f172a;
+      --deep-blue: #1e3a8a;
+      --brand-blue: #1e40af;
+      --brand-teal: #0d9488;
+      --teal-light: #2dd4bf;
+      --brand-orange: #f97316;
       --light-bg: #f8fafc;
       --card-bg: #ffffff;
-      --text: #334155;
+      --text-main: #334155;
       --text-dark: #0f172a;
-      --border: #e2e8f0;
+      --border-color: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.7;
-      color: var(--text);
+      line-height: 1.6;
+      color: var(--text-main);
       background-color: var(--light-bg);
-      padding: 0 1rem;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1020px;
-      margin: 2rem auto;
-      background: var(--card-bg);
-      padding: 2.5rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
-      border: 1px solid var(--border);
+
+    /* TOP NAVBAR */
+    .navbar {
+      background: #0b1329;
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    header {
-      text-align: center;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: var(--secondary);
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .brand-logo .teal-part { color: var(--teal-light); }
+    .brand-logo .orange-part { color: var(--brand-orange); }
+    .nav-links {
+      display: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--brand-teal), #0f766e);
+      color: white !important;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3);
+      transition: opacity 0.2s ease;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* HERO SECTION (2 COLUMN) */
+    .hero-section {
+      background: linear-gradient(135deg, #090e1e 0%, #0f1c3f 50%, #0b152d 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 4rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(13,148,136,0.2) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 992px) {
+      .hero-container {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: #5eead4;
       font-size: 0.85rem;
       font-weight: 700;
       padding: 0.35rem 0.85rem;
       border-radius: 9999px;
-      margin-bottom: 1rem;
-      letter-spacing: 0.03em;
-      border: 1px solid #bfdbfe;
+      margin-bottom: 1.25rem;
     }
-    h1 {
-      font-size: 2.3rem;
-      color: var(--text-dark);
-      line-height: 1.25;
-      margin-bottom: 1rem;
+    .hero-title {
+      font-size: 2.5rem;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
     }
-    .hero-lead {
-      font-size: 1.15rem;
-      color: #64748b;
-      max-width: 820px;
-      margin: 0 auto 1.5rem auto;
+    @media (min-width: 768px) {
+      .hero-title { font-size: 3.1rem; }
     }
-    .hero-cta {
-      display: inline-flex;
+    .gradient-text {
+      display: block;
+      background: linear-gradient(90deg, #2dd4bf 0%, #5eead4 40%, #fb923c 75%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #94a3b8;
+      margin-bottom: 2rem;
+      max-width: 580px;
+    }
+
+    /* MOCKUP SEARCH BAR */
+    .search-mockup-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.5rem;
+      display: flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--secondary);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      max-width: 540px;
+      margin-bottom: 1.5rem;
+    }
+    .search-input-field {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0.75rem 1rem;
+      font-size: 0.98rem;
+      color: #1e293b;
+    }
+    .search-submit-btn {
+      background: linear-gradient(135deg, var(--brand-blue), #1d4ed8);
       color: white;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-      padding: 0.85rem 1.6rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.4rem;
       border-radius: 8px;
+      white-space: nowrap;
       transition: background 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .hero-cta:hover {
-      background: var(--navy);
+    .search-submit-btn:hover {
+      background: #1e3a8a;
       transform: translateY(-1px);
     }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin: 2rem 0;
-      padding: 1.5rem;
-      background: #f1f5f9;
-      border-radius: 10px;
+    .hero-trust-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
-    .stat-card {
+    .trust-chip { display: flex; align-items: center; gap: 0.35rem; }
+    .trust-chip span { color: #2dd4bf; font-weight: 800; }
+
+    /* HERO IMAGE FRAME */
+    .hero-image-wrapper {
+      position: relative;
       text-align: center;
     }
-    .stat-num {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--text-dark);
+    .image-card-frame {
+      position: relative;
+      display: inline-block;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      background: #111a36;
+      max-width: 380px;
+      width: 100%;
     }
-    .stat-label {
+    .hero-student-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 3 / 4;
+      background: #1e293b;
+      min-height: 360px;
+    }
+    .floating-card-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+    .floating-card-bottom {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(13, 148, 136, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .stats-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-box {
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      line-height: 1.1;
+    }
+    .stat-title {
       font-size: 0.85rem;
       color: #64748b;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-    }
-    h2 {
-      font-size: 1.5rem;
-      color: var(--text-dark);
-      margin: 2.5rem 0 1.2rem 0;
-      border-left: 4px solid var(--secondary);
-      padding-left: 0.75rem;
-    }
-    p { margin-bottom: 1.2rem; }
-    
-    /* Regional Guide Cards Grid */
-    .guides-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      margin: 1.5rem 0 2.5rem 0;
-    }
-    @media (min-width: 768px) {
-      .guides-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .guide-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-    .guide-card:hover {
-      border-color: #93c5fd;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.08);
-    }
-    .card-meta {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-    .tag-state {
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-    .tag-category {
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: #fef3c7;
-      color: #92400e;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-    .guide-card h3 {
-      font-size: 1.15rem;
-      color: var(--text-dark);
-      margin-bottom: 0.5rem;
-      line-height: 1.4;
-    }
-    .guide-card p {
-      font-size: 0.92rem;
-      color: #64748b;
-      margin-bottom: 1.25rem;
-      line-height: 1.5;
-    }
-    .card-link {
-      color: var(--secondary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-    .card-link:hover {
-      color: var(--navy);
-      text-decoration: underline;
+      margin-top: 0.35rem;
     }
 
-    /* Master School Table */
-    .table-container {
-      overflow-x: auto;
-      margin: 1.5rem 0 2.5rem 0;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    /* MAIN CONTENT WRAPPER */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
     }
-    .master-table {
+    .content-box {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+      margin-bottom: 2.5rem;
+    }
+    .section-head {
+      margin-bottom: 1.5rem;
+    }
+    .section-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-teal);
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      color: #64748b;
+      font-size: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    /* DIRECTORY TABLE */
+    .table-responsive {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-top: 1.25rem;
+    }
+    .dir-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.92rem;
-      background: #fff;
-    }
-    .master-table th, .master-table td {
-      padding: 0.85rem 1rem;
+      background: #ffffff;
       text-align: left;
-      border-bottom: 1px solid var(--border);
     }
-    .master-table th {
-      background-color: #f1f5f9;
+    .dir-table th {
+      background: #f8fafc;
       color: var(--text-dark);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      padding: 0.9rem 1rem;
+      border-bottom: 2px solid var(--border-color);
     }
-    .master-table tr:hover td {
-      background-color: #f8fafc;
+    .dir-table td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
     }
-    .udise-pill {
-      font-family: monospace;
-      font-size: 0.88rem;
-      background: #e2e8f0;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
+    .dir-table tr:last-child td { border-bottom: none; }
+    .dir-table tr:hover td { background-color: #f8fafc; }
+    
+    .code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f1f5f9;
       color: #0f172a;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
       white-space: nowrap;
-      font-weight: 600;
     }
-    .direct-link {
-      color: var(--secondary);
-      font-weight: 600;
+    .direct-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--brand-blue);
       text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
-    .direct-link:hover {
+    .direct-link-btn:hover {
       text-decoration: underline;
+      color: #1e3a8a;
     }
-    .guide-badge-link {
+    .guide-tag-link {
       display: inline-block;
       font-size: 0.8rem;
       color: #475569;
@@ -416,410 +574,585 @@
       border-radius: 4px;
       text-decoration: none;
       white-space: nowrap;
+      transition: all 0.2s;
     }
-    .guide-badge-link:hover {
+    .guide-tag-link:hover {
       background: #e2e8f0;
       color: #0f172a;
     }
 
-    /* FAQ */
-    .faq-item {
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      border-left: 3px solid var(--secondary);
+    /* REGIONAL CARDS GRID */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
     }
-    .faq-item h4 {
+    @media (min-width: 768px) {
+      .guides-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .guides-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .guide-card-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .guide-card-box:hover {
+      border-color: #93c5fd;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.06);
+    }
+    .card-tags {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .tag-blue {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .tag-amber {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fffbeb;
+      color: #b45309;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .guide-card-box h3 {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+    .guide-card-box p {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .card-footer-link {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .card-footer-link:hover { text-decoration: underline; }
+
+    /* FAQ ACCORDION */
+    .faq-block {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--brand-teal);
+    }
+    .faq-block h4 {
       color: var(--text-dark);
       margin-bottom: 0.4rem;
       font-size: 1.05rem;
     }
+    .faq-block p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin: 0;
+    }
 
+    /* FOOTER */
     footer {
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--border);
-      padding-top: 2rem;
-      text-align: center;
+      background: #090e1e;
       color: #94a3b8;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
       font-size: 0.9rem;
     }
-    footer a {
-      color: var(--secondary);
-      text-decoration: none;
-      font-weight: 600;
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+      text-align: center;
     }
+    @media (min-width: 768px) {
+      .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+    footer a {
+      color: var(--teal-light);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <span class="badge">Official Open Data Hub</span>
-    <h1>All-India School Directory & UDISE+ Code Verification Portal</h1>
-    <p class="hero-lead">The definitive national reference guide to accredited educational institutions, state board affiliations, CBSE cadet academies, and UDISE+ infrastructure audits across India.</p>
-    <a href="https://www.schoolspedia.in/" target="_blank" class="hero-cta">Explore 1.4 Million+ Schools on SchoolsPedia &rarr;</a>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="https://www.schoolspedia.in/" target="_blank" class="brand-logo">
+        <svg width="32" height="28" viewBox="0 0 80 72" aria-hidden="true" style="flex-shrink:0">
+          <path d="M2 52 Q2 4 12 4 L40 10 L40 66 L12 62 Q2 62 2 52Z" fill="#1E40AF"></path>
+          <path d="M42 10 L68 4 Q78 4 78 12 L78 56 Q78 64 68 64 L42 66Z" fill="#0D9488"></path>
+          <line x1="41" y1="9" x2="41" y2="67" stroke="white" stroke-width="3"></line>
+          <circle cx="68" cy="18" r="13" fill="#F97316"></circle>
+          <circle cx="68" cy="18" r="5.5" fill="white"></circle>
+          <path d="M63 27 L68 42 L73 27" fill="#F97316"></path>
+        </svg>
+        <span>Schools<span class="teal-part">Pedia</span><span class="orange-part">.in</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#master-directory">All Schools</a>
+        <a href="#regional-guides">Regional Guides</a>
+        <a href="#udise-coding">UDISE Guide</a>
+        <a href="#faqs">FAQs</a>
+        <a href="https://www.schoolspedia.in/" target="_blank" class="nav-cta">Search 16.5L+ Schools &rarr;</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="stats-row">
-    <div class="stat-card">
-      <div class="stat-num">1.4M+</div>
-      <div class="stat-label">Recognized Schools</div>
+  <!-- HERO SECTION WITH USER IMAGE -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <!-- Left Column: Copy & Search -->
+      <div>
+        <div class="hero-badge">
+          <span>🇮🇳</span> National Open Educational Data • UDISE+ 2026
+        </div>
+        <h1 class="hero-title">
+          Find the right school
+          <span class="gradient-text">for your child's future.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Search and verify <strong>16.5 Lakh+ Indian schools</strong> by name, 11-digit UDISE code, village, block, or district. Official government accreditation, RTE 25% free seats, and infrastructure audits across all 36 states and union territories.
+        </p>
+
+        <!-- Search Bar Mockup Linking Directly to Main Portal -->
+        <div class="search-mockup-box">
+          <input type="text" class="search-input-field" placeholder="Enter School Name, City, or 11-Digit UDISE Code..." value="Sainik School, RPVV, DAV Public, State Board..." readonly>
+          <a href="https://www.schoolspedia.in/" target="_blank" class="search-submit-btn">
+            Search Directory &rarr;
+          </a>
+        </div>
+
+        <div class="hero-trust-chips">
+          <div class="trust-chip"><span>✓</span> 16.5L+ Verified Records</div>
+          <div class="trust-chip"><span>✓</span> 36 States & UTs Covered</div>
+          <div class="trust-chip"><span>✓</span> 100% Free Public Access</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Student Image Frame with Floating Badges -->
+      <div class="hero-image-wrapper">
+        <div class="image-card-frame">
+          <div class="floating-card-top">
+            <span>✨</span> UDISE+ 2026 Verified
+          </div>
+          <img src="hero-school-students.jpg" alt="Students in school uniform on SchoolsPedia directory" class="hero-student-img">
+          <div class="floating-card-bottom">
+            <span>🏫</span> 1.65 Million+ Institutions
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">28 + 8</div>
-      <div class="stat-label">States & UTs Covered</div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">16.5L+</div>
+        <div class="stat-title">Accredited Schools</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">36</div>
+        <div class="stat-title">States & Union Territories</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">11 Digits</div>
+        <div class="stat-title">Universal UDISE Code</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100%</div>
+        <div class="stat-title">Open Access Data</div>
+      </div>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">11 Digits</div>
-      <div class="stat-label">Unique UDISE+ Coding</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Open Public Data</div>
-    </div>
+  </section>
+
+  <div class="main-wrapper">
+
+    <!-- MASTER DIRECTORY TABLE (ALL 14 SCHOOLS) -->
+    <section id="master-directory" class="content-box">
+      <div class="section-head">
+        <span class="section-badge">Master Registry</span>
+        <h2 class="section-title">Verified Institutional Directory & Direct Lookup</h2>
+        <p class="section-desc">Access direct official institutional records on <strong>SchoolsPedia.in</strong> alongside detailed curriculum and infrastructure analysis guides:</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="dir-table">
+          <thead>
+            <tr>
+              <th>School / Institution</th>
+              <th>UDISE+ Code</th>
+              <th>Location</th>
+              <th>Category / Affiliation</th>
+              <th>Official SchoolsPedia Profile</th>
+              <th>Local Guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <td><strong>Sainik School Bhubaneswar</strong></td>
+              <td><span class="code-pill">21171300407</span></td>
+              <td>Odisha, Khurdha</td>
+              <td>MoD Cadet Residential (CBSE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/odisha/khurdha/bhubaneswar-mc/ward-no-04/sainik-school-21171300407" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-tag-link">Sainik Guide</a></td>
+            </tr>
+            <!-- Row 2 -->
+            <tr>
+              <td><strong>Sainik School Punglwa</strong></td>
+              <td><span class="code-pill">13110502505</span></td>
+              <td>Nagaland, Peren</td>
+              <td>MoD Strategic Campus (CBSE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/nagaland/peren/peren/punglwa/sainik-school-punglwa-13110502505" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-tag-link">Sainik Guide</a></td>
+            </tr>
+            <!-- Row 3 -->
+            <tr>
+              <td><strong>New Indian Sainik School</strong></td>
+              <td><span class="code-pill">10140808302</span></td>
+              <td>Bihar, Muzaffarpur</td>
+              <td>Cadet & Defence Academy</td>
+              <td><a href="https://www.schoolspedia.in/schools/bihar/muzaffarpur/mushari/shekhpur/new-indian-sainik-school-10140808302" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-tag-link">Sainik Guide</a></td>
+            </tr>
+            <!-- Row 4 -->
+            <tr>
+              <td><strong>Z.P. Primary School Mohitewadi</strong></td>
+              <td><span class="code-pill">27310300701</span></td>
+              <td>Maharashtra, Satara</td>
+              <td>State Govt Primary (RTE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/maharashtra/satara/koregaon/mohitewadi/z-p-ps-mohitewadi-27310300701" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-tag-link">Sainik Guide</a></td>
+            </tr>
+            <!-- Row 5 -->
+            <tr>
+              <td><strong>RPVV Sector 19 Dwarka</strong></td>
+              <td><span class="code-pill">7080113610</span></td>
+              <td>Delhi, South West B</td>
+              <td>Delhi Govt Model School (DoE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/delhi/south-west-b/doe-zone-21/s-dwarka-b/rajkiya-pratibha-vikas-vidyalaya-sector-19-dwarka-new-delhi-7080113610" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="delhi-government-schools-doe-udise-directory.html" class="guide-tag-link">Delhi Guide</a></td>
+            </tr>
+            <!-- Row 6 -->
+            <tr>
+              <td><strong>SKV Rajouri Garden Extn</strong></td>
+              <td><span class="code-pill">7070110502</span></td>
+              <td>Delhi, West A</td>
+              <td>Delhi Govt Sarvodaya (DoE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/delhi/west-a/doe-zone-15/s-rajouri-garden/govt-sarvodaya-kanya-vidyalaya-rajouri-garden-extn-new-delhi-7070110502" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="delhi-government-schools-doe-udise-directory.html" class="guide-tag-link">Delhi Guide</a></td>
+            </tr>
+            <!-- Row 7 -->
+            <tr>
+              <td><strong>GGSSS Dera Village</strong></td>
+              <td><span class="code-pill">7090117502</span></td>
+              <td>Delhi, South</td>
+              <td>Govt Girls Sr Sec (DoE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/delhi/south/doe-zone-24/s-aya-nagar/govt-girls-sr-sec-school-dera-village-new-delhi-7090117502" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="delhi-government-schools-doe-udise-directory.html" class="guide-tag-link">Delhi Guide</a></td>
+            </tr>
+            <!-- Row 8 -->
+            <tr>
+              <td><strong>The Sky School Pinjore</strong></td>
+              <td><span class="code-pill">6010100168</span></td>
+              <td>Haryana, Panchkula</td>
+              <td>Private Secondary (CBSE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/haryana/panchkula/pinjore/panchkula/the-sky-school-6010100168" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="the-sky-school-panchkula-haryana.html" class="guide-tag-link">Panchkula Guide</a></td>
+            </tr>
+            <!-- Row 9 -->
+            <tr>
+              <td><strong>Satakama Primary Upgraded PS</strong></td>
+              <td><span class="code-pill">21030507601</span></td>
+              <td>Odisha, Sambalpur</td>
+              <td>Govt Primary Upgraded School</td>
+              <td><a href="https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama/satakama-pups-21030507601" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="schools-in-satakama-kuchinda-sambalpur.html" class="guide-tag-link">Kuchinda Guide</a></td>
+            </tr>
+            <!-- Row 10 -->
+            <tr>
+              <td><strong>Bijadihi New Primary School</strong></td>
+              <td><span class="code-pill">21030507603</span></td>
+              <td>Odisha, Sambalpur</td>
+              <td>Govt Primary School</td>
+              <td><a href="https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama/bijadihi-nps-21030507603" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="schools-in-satakama-kuchinda-sambalpur.html" class="guide-tag-link">Kuchinda Guide</a></td>
+            </tr>
+            <!-- Row 11 -->
+            <tr>
+              <td><strong>Satakama Kuchinda Educational Cluster</strong></td>
+              <td><span class="code-pill">Cluster 2103</span></td>
+              <td>Odisha, Sambalpur</td>
+              <td>Sub-District School Cluster</td>
+              <td><a href="https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama" target="_blank" class="direct-link-btn">View Cluster Directory &rarr;</a></td>
+              <td><a href="schools-in-satakama-kuchinda-sambalpur.html" class="guide-tag-link">Kuchinda Guide</a></td>
+            </tr>
+            <!-- Row 12 -->
+            <tr>
+              <td><strong>DAV Public School Hetampur</strong></td>
+              <td><span class="code-pill">19081001802</span></td>
+              <td>West Bengal, Birbhum</td>
+              <td>Public Secondary (CBSE)</td>
+              <td><a href="https://www.schoolspedia.in/schools/west-bengal/birbhum/dubrajpur/hetampur-vi/dav-public-school-19081001802" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="dav-public-school-dubrajpur-birbhum.html" class="guide-tag-link">Dubrajpur Guide</a></td>
+            </tr>
+            <!-- Row 13 -->
+            <tr>
+              <td><strong>Pallotti Higher Secondary School</strong></td>
+              <td><span class="code-pill">33241100726</span></td>
+              <td>Tamil Nadu, Madurai</td>
+              <td>Higher Secondary (State Board)</td>
+              <td><a href="https://www.schoolspedia.in/schools/tamil-nadu/madurai/thiruparamkundram/vilacheri/pallotti-higher-secondary-school-nagamalai-33241100726" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="pallotti-higher-secondary-school-madurai.html" class="guide-tag-link">Madurai Guide</a></td>
+            </tr>
+            <!-- Row 14 -->
+            <tr>
+              <td><strong>MP International School and Jr College</strong></td>
+              <td><span class="code-pill">27251400513</span></td>
+              <td>Maharashtra, Pune</td>
+              <td>International Secondary (CBSE)</td>
+              <td><a href="https://www.schoolspedia.in/hi/schools/maharashtra/pune/aundh/deccan-gymkhana/mp-international-school-and-junior-college-27251400513" target="_blank" class="direct-link-btn">View Official Record &rarr;</a></td>
+              <td><a href="mp-international-school-pune.html" class="guide-tag-link">Pune Guide</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REGIONAL GUIDES GRID -->
+    <section id="regional-guides" class="content-box">
+      <div class="section-head">
+        <span class="section-badge">Regional Coverage</span>
+        <h2 class="section-title">In-Depth State & District Educational Guides</h2>
+        <p class="section-desc">Explore comprehensive institutional reviews, admission criteria, and academic frameworks across Indian states:</p>
+      </div>
+
+      <div class="guides-grid">
+        <!-- Guide 1 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">Multi-State</span>
+              <span class="tag-amber">Cadet & Primary</span>
+            </div>
+            <h3>Sainik Schools Network & State Primary Guide</h3>
+            <p>Comparative institutional analysis of Sainik Schools (Bhubaneswar, Punglwa, Muzaffarpur) alongside Maharashtra ZP Primary Mohitewadi.</p>
+          </div>
+          <a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+
+        <!-- Guide 2 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">Delhi NCT</span>
+              <span class="tag-amber">Government (DoE)</span>
+            </div>
+            <h3>Delhi Government DoE Schools Directory</h3>
+            <p>Comprehensive guide to Delhi Directorate of Education schools: RPVV Sector 19 Dwarka, SKV Rajouri Garden, and GGSSS Dera Village.</p>
+          </div>
+          <a href="delhi-government-schools-doe-udise-directory.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+
+        <!-- Guide 3 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">Haryana</span>
+              <span class="tag-amber">Private CBSE</span>
+            </div>
+            <h3>The Sky School, Pinjore, Panchkula</h3>
+            <p>Accreditation details, CBSE affiliation, infrastructure overview, and UDISE+ 6010100168 profile for The Sky School in Haryana.</p>
+          </div>
+          <a href="the-sky-school-panchkula-haryana.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+
+        <!-- Guide 4 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">Odisha</span>
+              <span class="tag-amber">District Cluster</span>
+            </div>
+            <h3>Schools in Satakama, Kuchinda, Sambalpur</h3>
+            <p>Western Odisha cluster guide covering UG High School Satakama, Satakama Nodal UP School, and Saraswati Sishu Mandir.</p>
+          </div>
+          <a href="schools-in-satakama-kuchinda-sambalpur.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+
+        <!-- Guide 5 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">West Bengal</span>
+              <span class="tag-amber">Public CBSE</span>
+            </div>
+            <h3>DAV Public School, Hetampur / Dubrajpur</h3>
+            <p>Detailed verification guide for DAV Public School Hetampur, Birbhum district, covering CBSE syllabus and student amenities.</p>
+          </div>
+          <a href="dav-public-school-dubrajpur-birbhum.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+
+        <!-- Guide 6 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">Tamil Nadu</span>
+              <span class="tag-amber">Higher Secondary</span>
+            </div>
+            <h3>Pallotti Higher Secondary School, Madurai</h3>
+            <p>Campus profile, state board recognition, academic infrastructure, and historical track record in Madurai South educational district.</p>
+          </div>
+          <a href="pallotti-higher-secondary-school-madurai.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+
+        <!-- Guide 7 -->
+        <div class="guide-card-box">
+          <div>
+            <div class="card-tags">
+              <span class="tag-blue">Maharashtra</span>
+              <span class="tag-amber">International</span>
+            </div>
+            <h3>M.P. International School, Pune</h3>
+            <p>Urban educational infrastructure, digital learning environments, and UDISE verification for M.P. International School in Pune.</p>
+          </div>
+          <a href="mp-international-school-pune.html" class="card-footer-link">Read Full Guide &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- UDISE CODING EXPLANATION -->
+    <section id="udise-coding" class="content-box">
+      <div class="section-head">
+        <span class="section-badge">Standardized Framework</span>
+        <h2 class="section-title">Anatomy of the 11-Digit UDISE+ Code</h2>
+        <p class="section-desc">Every accredited institution in India is allocated a unique 11-digit UDISE+ identifier that maps precise administrative jurisdictions:</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="dir-table">
+          <thead>
+            <tr>
+              <th>Code Segment</th>
+              <th>Designation</th>
+              <th>Significance</th>
+              <th>Live Example (Sainik School Bhubaneswar: 21171300407)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Digits 1–2</strong></td>
+              <td>State Code</td>
+              <td>Identifies the primary state or union territory.</td>
+              <td><span class="code-pill">21</span> (Odisha)</td>
+            </tr>
+            <tr>
+              <td><strong>Digits 3–4</strong></td>
+              <td>District Code</td>
+              <td>Identifies the revenue administrative district.</td>
+              <td><span class="code-pill">17</span> (Khurdha District)</td>
+            </tr>
+            <tr>
+              <td><strong>Digits 5–6</strong></td>
+              <td>Block / Zone</td>
+              <td>Specifies the educational zone or municipal block.</td>
+              <td><span class="code-pill">13</span> (Bhubaneswar MC)</td>
+            </tr>
+            <tr>
+              <td><strong>Digits 7–8</strong></td>
+              <td>Village / Ward</td>
+              <td>Identifies the specific revenue village or urban ward.</td>
+              <td><span class="code-pill">00</span> (Ward No-04)</td>
+            </tr>
+            <tr>
+              <td><strong>Digits 9–11</strong></td>
+              <td>School Serial</td>
+              <td>Unique institutional fingerprint for the physical campus.</td>
+              <td><span class="code-pill">407</span> (Permanent Entity)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faqs" class="content-box">
+      <div class="section-head">
+        <span class="section-badge">Common Questions</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Essential information regarding UDISE+ code authentication, RTE admissions, and school directories:</p>
+      </div>
+
+      <div class="faq-block">
+        <h4>What is the UDISE+ system in Indian education?</h4>
+        <p>The Unified District Information System for Education Plus (UDISE+) is an initiative by the Ministry of Education, Government of India, to assign a unique, nationwide 11-digit institutional identifier to every recognized school, enabling real-time monitoring of infrastructure, student-teacher ratios, and facility compliance.</p>
+      </div>
+
+      <div class="faq-block">
+        <h4>Why is the 11-digit UDISE code essential for parents?</h4>
+        <p>The 11-digit UDISE code confirms authentic government recognition. It is mandatory for state RTE 25% quota admissions, National Scholarship Portal (NSP) applications, board exam candidate registrations, and school transfer certificates (TC).</p>
+      </div>
+
+      <div class="faq-block">
+        <h4>How are state and district jurisdictions encoded into a UDISE code?</h4>
+        <p>The first 2 digits represent the state code (e.g., 07 for Delhi, 21 for Odisha, 27 for Maharashtra), digits 3-4 designate the revenue district, digits 5-6 signify the block or educational zone, digits 7-8 represent the revenue village or ward, and digits 9-11 identify the individual physical school campus.</p>
+      </div>
+
+      <div class="faq-block">
+        <h4>Where can parents access verified school profiles and infrastructure audits?</h4>
+        <p>Parents can query verified school records, drinking water status, computerized learning facilities, and management type via the SchoolsPedia online institutional search engine.</p>
+      </div>
+    </section>
+
   </div>
 
-  <!-- SECTION 1: MASTER VERIFIED INSTITUTION DIRECTORY TABLE -->
-  <section>
-    <h2>1. Master Directory: All Verified Schools & Direct Lookup Links</h2>
-    <p>Below is the complete registry of all verified institutional profiles in this directory, linking directly to each school's verified record on <strong>SchoolsPedia</strong> and its accompanying local educational analysis guide:</p>
-
-    <div class="table-container">
-      <table class="master-table">
-        <thead>
-          <tr>
-            <th>School / Institution</th>
-            <th>UDISE+ Code</th>
-            <th>State & District</th>
-            <th>Category / Type</th>
-            <th>Direct SchoolsPedia Profile</th>
-            <th>In-Depth Guide</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- School 1 -->
-          <tr>
-            <td><strong>Sainik School Bhubaneswar</strong></td>
-            <td><span class="udise-pill">21171300407</span></td>
-            <td>Odisha, Khurdha</td>
-            <td>MoD Cadet Residential (CBSE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/odisha/khurdha/bhubaneswar-mc/ward-no-04/sainik-school-21171300407" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-badge-link">Sainik Guide</a></td>
-          </tr>
-          <!-- School 2 -->
-          <tr>
-            <td><strong>Sainik School Punglwa</strong></td>
-            <td><span class="udise-pill">13110502505</span></td>
-            <td>Nagaland, Peren</td>
-            <td>MoD Strategic Campus (CBSE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/nagaland/peren/peren/punglwa/sainik-school-punglwa-13110502505" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-badge-link">Sainik Guide</a></td>
-          </tr>
-          <!-- School 3 -->
-          <tr>
-            <td><strong>New Indian Sainik School</strong></td>
-            <td><span class="udise-pill">10140808302</span></td>
-            <td>Bihar, Muzaffarpur</td>
-            <td>Cadet & Defence Academy</td>
-            <td><a href="https://www.schoolspedia.in/schools/bihar/muzaffarpur/mushari/shekhpur/new-indian-sainik-school-10140808302" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-badge-link">Sainik Guide</a></td>
-          </tr>
-          <!-- School 4 -->
-          <tr>
-            <td><strong>Z.P. Primary School Mohitewadi</strong></td>
-            <td><span class="udise-pill">27310300701</span></td>
-            <td>Maharashtra, Satara</td>
-            <td>State Govt Primary (RTE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/maharashtra/satara/koregaon/mohitewadi/z-p-ps-mohitewadi-27310300701" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="guide-badge-link">Sainik Guide</a></td>
-          </tr>
-          <!-- School 5 -->
-          <tr>
-            <td><strong>RPVV Sector 19 Dwarka</strong></td>
-            <td><span class="udise-pill">7080113610</span></td>
-            <td>Delhi, South West B</td>
-            <td>Delhi Govt Model School (DoE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/delhi/south-west-b/doe-zone-21/s-dwarka-b/rajkiya-pratibha-vikas-vidyalaya-sector-19-dwarka-new-delhi-7080113610" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="delhi-government-schools-doe-udise-directory.html" class="guide-badge-link">Delhi Guide</a></td>
-          </tr>
-          <!-- School 6 -->
-          <tr>
-            <td><strong>SKV Rajouri Garden Extn</strong></td>
-            <td><span class="udise-pill">7070110502</span></td>
-            <td>Delhi, West A</td>
-            <td>Delhi Govt Sarvodaya (DoE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/delhi/west-a/doe-zone-15/s-rajouri-garden/govt-sarvodaya-kanya-vidyalaya-rajouri-garden-extn-new-delhi-7070110502" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="delhi-government-schools-doe-udise-directory.html" class="guide-badge-link">Delhi Guide</a></td>
-          </tr>
-          <!-- School 7 -->
-          <tr>
-            <td><strong>GGSSS Dera Village</strong></td>
-            <td><span class="udise-pill">7090117502</span></td>
-            <td>Delhi, South</td>
-            <td>Govt Girls Sr Sec (DoE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/delhi/south/doe-zone-24/s-aya-nagar/govt-girls-sr-sec-school-dera-village-new-delhi-7090117502" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="delhi-government-schools-doe-udise-directory.html" class="guide-badge-link">Delhi Guide</a></td>
-          </tr>
-          <!-- School 8 -->
-          <tr>
-            <td><strong>The Sky School Pinjore</strong></td>
-            <td><span class="udise-pill">6010100168</span></td>
-            <td>Haryana, Panchkula</td>
-            <td>Private Secondary (CBSE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/haryana/panchkula/pinjore/panchkula/the-sky-school-6010100168" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="the-sky-school-panchkula-haryana.html" class="guide-badge-link">Panchkula Guide</a></td>
-          </tr>
-          <!-- School 9 -->
-          <tr>
-            <td><strong>Satakama PUPS</strong></td>
-            <td><span class="udise-pill">21030507601</span></td>
-            <td>Odisha, Sambalpur</td>
-            <td>Govt Primary Upgraded School</td>
-            <td><a href="https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama/satakama-pups-21030507601" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="schools-in-satakama-kuchinda-sambalpur.html" class="guide-badge-link">Kuchinda Guide</a></td>
-          </tr>
-          <!-- School 10 -->
-          <tr>
-            <td><strong>Bijadihi New Primary School</strong></td>
-            <td><span class="udise-pill">21030507603</span></td>
-            <td>Odisha, Sambalpur</td>
-            <td>Govt Primary School</td>
-            <td><a href="https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama/bijadihi-nps-21030507603" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="schools-in-satakama-kuchinda-sambalpur.html" class="guide-badge-link">Kuchinda Guide</a></td>
-          </tr>
-          <!-- School 11 -->
-          <tr>
-            <td><strong>Satakama Kuchinda Educational Cluster</strong></td>
-            <td><span class="udise-pill">Cluster 2103</span></td>
-            <td>Odisha, Sambalpur</td>
-            <td>Sub-District School Cluster</td>
-            <td><a href="https://www.schoolspedia.in/schools/odisha/sambalpur/kuchinda/satakama" target="_blank" class="direct-link">View Cluster Directory &rarr;</a></td>
-            <td><a href="schools-in-satakama-kuchinda-sambalpur.html" class="guide-badge-link">Kuchinda Guide</a></td>
-          </tr>
-          <!-- School 12 -->
-          <tr>
-            <td><strong>DAV Public School Hetampur</strong></td>
-            <td><span class="udise-pill">19081001802</span></td>
-            <td>West Bengal, Birbhum</td>
-            <td>Public Secondary (CBSE)</td>
-            <td><a href="https://www.schoolspedia.in/schools/west-bengal/birbhum/dubrajpur/hetampur-vi/dav-public-school-19081001802" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="dav-public-school-dubrajpur-birbhum.html" class="guide-badge-link">Dubrajpur Guide</a></td>
-          </tr>
-          <!-- School 13 -->
-          <tr>
-            <td><strong>Pallotti Higher Secondary School</strong></td>
-            <td><span class="udise-pill">33241100726</span></td>
-            <td>Tamil Nadu, Madurai</td>
-            <td>Higher Secondary (State Board)</td>
-            <td><a href="https://www.schoolspedia.in/schools/tamil-nadu/madurai/thiruparamkundram/vilacheri/pallotti-higher-secondary-school-nagamalai-33241100726" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="pallotti-higher-secondary-school-madurai.html" class="guide-badge-link">Madurai Guide</a></td>
-          </tr>
-          <!-- School 14 -->
-          <tr>
-            <td><strong>MP International School and Jr College</strong></td>
-            <td><span class="udise-pill">27251400513</span></td>
-            <td>Maharashtra, Pune</td>
-            <td>International Secondary (CBSE)</td>
-            <td><a href="https://www.schoolspedia.in/hi/schools/maharashtra/pune/aundh/deccan-gymkhana/mp-international-school-and-junior-college-27251400513" target="_blank" class="direct-link">View Official Record &rarr;</a></td>
-            <td><a href="mp-international-school-pune.html" class="guide-badge-link">Pune Guide</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 2: REGIONAL FEATURED GUIDES GRID -->
-  <section>
-    <h2>2. Regional In-Depth Directories & Institutional Spotlights</h2>
-    <p>Explore detailed institutional case studies, admission benchmarks, and facilities audits compiled across various Indian educational zones:</p>
-
-    <div class="guides-grid">
-      <!-- Guide 1: Sainik & State Primary -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">Multi-State</span>
-            <span class="tag-category">Cadet & Primary</span>
-          </div>
-          <h3>Sainik Schools Network & State Primary Guide</h3>
-          <p>Comparative institutional analysis of Sainik Schools (Bhubaneswar, Punglwa, Muzaffarpur) and Maharashtra Zilla Parishad Primary School Mohitewadi.</p>
-        </div>
-        <a href="sainik-schools-and-state-primary-schools-udise-guide.html" class="card-link">Read Full Institutional Guide &rarr;</a>
-      </div>
-
-      <!-- Guide 2: Delhi Government DoE -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">Delhi NCT</span>
-            <span class="tag-category">Government (DoE)</span>
-          </div>
-          <h3>Delhi Government DoE Schools Directory</h3>
-          <p>Comprehensive guide to Delhi Directorate of Education schools: RPVV Sector 19 Dwarka, SKV Rajouri Garden Extn, and GGSSS Dera Village.</p>
-        </div>
-        <a href="delhi-government-schools-doe-udise-directory.html" class="card-link">Read Delhi Schools Guide &rarr;</a>
-      </div>
-
-      <!-- Guide 3: The Sky School Panchkula -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">Haryana</span>
-            <span class="tag-category">Private Secondary</span>
-          </div>
-          <h3>The Sky School, Pinjore, Panchkula</h3>
-          <p>Accreditation details, CBSE affiliation, infrastructure overview, and UDISE+ 6010100168 profile for The Sky School in Haryana.</p>
-        </div>
-        <a href="the-sky-school-panchkula-haryana.html" class="card-link">View The Sky School Profile &rarr;</a>
-      </div>
-
-      <!-- Guide 4: Satakama Kuchinda Sambalpur -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">Odisha</span>
-            <span class="tag-category">District Cluster</span>
-          </div>
-          <h3>Schools in Satakama, Kuchinda, Sambalpur</h3>
-          <p>Cluster overview for Western Odisha covering UG High School Satakama, Satakama Nodal UP School, and Saraswati Sishu Mandir.</p>
-        </div>
-        <a href="schools-in-satakama-kuchinda-sambalpur.html" class="card-link">Explore Kuchinda Cluster &rarr;</a>
-      </div>
-
-      <!-- Guide 5: DAV Public School Dubrajpur -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">West Bengal</span>
-            <span class="tag-category">Public Secondary</span>
-          </div>
-          <h3>DAV Public School, Hetampur / Dubrajpur</h3>
-          <p>Detailed verification guide for DAV Public School Hetampur, Birbhum district, covering CBSE syllabus and student amenities.</p>
-        </div>
-        <a href="dav-public-school-dubrajpur-birbhum.html" class="card-link">View DAV Hetampur Profile &rarr;</a>
-      </div>
-
-      <!-- Guide 6: Pallotti Hr Sec Madurai -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">Tamil Nadu</span>
-            <span class="tag-category">Higher Secondary</span>
-          </div>
-          <h3>Pallotti Higher Secondary School, Madurai</h3>
-          <p>Campus profile, state board recognition, academic infrastructure, and historical track record in Madurai South educational district.</p>
-        </div>
-        <a href="pallotti-higher-secondary-school-madurai.html" class="card-link">View Madurai School Profile &rarr;</a>
-      </div>
-
-      <!-- Guide 7: MP International Pune -->
-      <div class="guide-card">
-        <div>
-          <div class="card-meta">
-            <span class="tag-state">Maharashtra</span>
-            <span class="tag-category">International School</span>
-          </div>
-          <h3>M.P. International School, Pune</h3>
-          <p>Urban educational infrastructure, digital learning environments, and UDISE verification for M.P. International School in Pune.</p>
-        </div>
-        <a href="mp-international-school-pune.html" class="card-link">View Pune School Profile &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: UDISE ANATOMY -->
-  <section>
-    <h2>3. Anatomy of the 11-Digit UDISE+ Institutional Code</h2>
-    <p>The Unified District Information System for Education (UDISE+) code is the sole universal institutional fingerprint recognized by both State Departments of School Education and the central Ministry of Education:</p>
-    
-    <div class="table-container">
-      <table class="master-table">
-        <thead>
-          <tr>
-            <th>Code Segment</th>
-            <th>Designation</th>
-            <th>Significance</th>
-            <th>Example (Sainik School Bhubaneswar: 21171300407)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Digits 1–2</strong></td>
-            <td>State Code</td>
-            <td>Identifies the primary state jurisdiction.</td>
-            <td><code>21</code> (Odisha)</td>
-          </tr>
-          <tr>
-            <td><strong>Digits 3–4</strong></td>
-            <td>District Code</td>
-            <td>Pinpoints the revenue administrative district.</td>
-            <td><code>17</code> (Khurdha District)</td>
-          </tr>
-          <tr>
-            <td><strong>Digits 5–6</strong></td>
-            <td>Block / Tehsil</td>
-            <td>Specifies the municipal corporation or educational block.</td>
-            <td><code>13</code> (Bhubaneswar MC)</td>
-          </tr>
-          <tr>
-            <td><strong>Digits 7–8</strong></td>
-            <td>Village / Ward</td>
-            <td>Pinpoints the specific urban ward or rural village.</td>
-            <td><code>00</code> (Ward No-04)</td>
-          </tr>
-          <tr>
-            <td><strong>Digits 9–11</strong></td>
-            <td>School Serial</td>
-            <td>The unique identifier for the specific campus building.</td>
-            <td><code>407</code> (Permanent School Entity)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 4: MANDATORY SCENARIOS -->
-  <section>
-    <h2>4. Mandatory Scenarios Requiring UDISE+ Verification</h2>
-    <p>Cross-referencing school recognition through <a href="https://www.schoolspedia.in/" target="_blank">SchoolsPedia</a> is essential across several legal and statutory procedures:</p>
-    <ul>
-      <li><strong>National Scholarship Portal (NSP) Authentication:</strong> Verification of bona fide educational enrollment for pre-matric, post-matric, and merit-cum-means central scholarships.</li>
-      <li><strong>Right to Education (RTE) Section 12(1)(c) Compliance:</strong> Transparent tracking of mandatory 25% free admission reservations for economically disadvantaged sections in private unaided schools.</li>
-      <li><strong>Inter-State & Inter-Board Student Migration:</strong> Facilitating seamless issuance of Counter-Signed Transfer Certificates (TC) during CBSE, CISCE, and State Board mobility.</li>
-      <li><strong>Facility & Safety Audits:</strong> Verification of functional female toilets, safe drinking water, electricity, and fire safety certifications prior to annual admissions.</li>
-    </ul>
-  </section>
-
-  <!-- SECTION 5: FAQS -->
-  <section>
-    <h2>5. Frequently Asked Questions (PAA)</h2>
-
-    <div class="faq-item">
-      <h4>What is the UDISE+ system in Indian education?</h4>
-      <p>The Unified District Information System for Education Plus (UDISE+) is an initiative by the Ministry of Education, Government of India, to assign a unique, nationwide 11-digit institutional identifier to every recognized school, enabling real-time monitoring of infrastructure, student-teacher ratios, and facility compliance.</p>
-    </div>
-
-    <div class="faq-item">
-      <h4>Why is the 11-digit UDISE code essential for parents?</h4>
-      <p>The 11-digit UDISE code confirms authentic government recognition. It is mandatory for state RTE 25% quota admissions, National Scholarship Portal (NSP) applications, board exam candidate registrations, and school transfer certificates (TC).</p>
-    </div>
-
-    <div class="faq-item">
-      <h4>How are state and district jurisdictions encoded into a UDISE code?</h4>
-      <p>The first 2 digits represent the state code (e.g., 07 for Delhi, 21 for Odisha, 27 for Maharashtra), digits 3-4 designate the revenue district, digits 5-6 signify the block or educational zone, digits 7-8 represent the revenue village or ward, and digits 9-11 identify the individual physical school campus.</p>
-    </div>
-
-    <div class="faq-item">
-      <h4>Where can parents access verified school profiles and infrastructure audits?</h4>
-      <p>Parents can query verified school records, drinking water status, computerized learning facilities, and management type via the SchoolsPedia online institutional search engine.</p>
-    </div>
-  </section>
-
+  <!-- FOOTER -->
   <footer>
-    <p>SchoolsPedia Educational Reference Portal &copy; 2026. Data sourced from public educational disclosure frameworks under UDISE+ open records. Direct school queries powered by <a href="https://www.schoolspedia.in/" target="_blank">SchoolsPedia.in</a>.</p>
+    <div class="footer-container">
+      <div>
+        <p><strong>SchoolsPedia Directory Network</strong> &copy; 2026. All rights reserved.</p>
+        <p style="margin-top:0.35rem;font-size:0.82rem;color:#64748b;">Public institutional data indexed under Ministry of Education open disclosure standards.</p>
+      </div>
+      <div>
+        <a href="https://www.schoolspedia.in/" target="_blank">Search 16.5L+ Schools on SchoolsPedia.in &rarr;</a>
+      </div>
+    </div>
   </footer>
-</div>
 
 </body>
 </html>
